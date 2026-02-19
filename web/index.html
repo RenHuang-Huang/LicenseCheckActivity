@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>授權碼產生器</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="header">
+                <h1>授權碼產生器</h1>
+                <p>輸入裝置資訊以產生啟用碼</p>
+            </div>
+
+            <div class="form-group">
+                <label for="aesKey">AES Key (預設: Format2044153997)</label>
+                <input type="text" id="aesKey" value="Format2044153997" placeholder="輸入 AES Key">
+            </div>
+
+            <div class="form-group">
+                <label for="deviceId">裝置 ID</label>
+                <input type="text" id="deviceId" placeholder="輸入裝置 ID (例如: 12345)" autocomplete="off">
+            </div>
+
+            <div class="form-group">
+                <label for="expireTime">過期日期 (選填)</label>
+                <input type="datetime-local" id="expireTime">
+                <div class="helper-text">留空表示永不過期</div>
+            </div>
+
+            <button id="generateBtn">產生授權碼</button>
+
+            <div class="result-area hidden" id="resultArea">
+                <label>啟用金鑰</label>
+                <div class="key-display">
+                    <code id="licenseOutput"></code>
+                    <button class="copy-btn" id="copyBtn" title="複製到剪貼簿">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>

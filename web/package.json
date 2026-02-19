@@ -1,0 +1,21 @@
+{
+    "name": "license-generator-web",
+    "version": "1.0.0",
+    "description": "Web-based License Generation Tool",
+    "main": "index.html",
+    "scripts": {
+        "dev": "vite",
+        "build": "vite build",
+        "preview": "vite preview",
+        "start": "vite"
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "dependencies": {
+        "crypto-js": "^4.2.0"
+    },
+    "devDependencies": {
+        "vite": "^5.0.0"
+    }
+}
