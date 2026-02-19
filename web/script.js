@@ -62,8 +62,34 @@ document.addEventListener('DOMContentLoaded', () => {
     const generateBtn = document.getElementById('generateBtn');
     const resultArea = document.getElementById('resultArea');
     const licenseOutput = document.getElementById('licenseOutput');
+    const themeToggle = document.getElementById('themeToggle');
     const copyBtn = document.getElementById('copyBtn');
 
+    // Theme Toggle Logic
+    const savedTheme = localStorage.getItem('theme');
+    const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+    // Default to light if no preference, or respect user choice
+    if (savedTheme === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+    } else {
+        document.documentElement.removeAttribute('data-theme'); // Light is default
+    }
+
+    themeToggle.addEventListener('click', () => {
+        const currentTheme = document.documentElement.getAttribute('data-theme');
+        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+
+        if (newTheme === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            localStorage.setItem('theme', 'dark');
+        } else {
+            document.documentElement.removeAttribute('data-theme');
+            localStorage.setItem('theme', 'light');
+        }
+    });
+
+    // Generate Button Click
     generateBtn.addEventListener('click', () => {
         const aesKey = aesKeyInput.value.trim();
         const deviceId = deviceIdInput.value.trim();
